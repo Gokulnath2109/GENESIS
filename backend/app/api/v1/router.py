@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     workflows,
 )
 from app.document_intelligence.api.endpoints import router as document_router
+from app.experiment_design.api.routes import router as experiment_design_router
 from app.hypothesis_generation.api.routes import router as hypothesis_router
 from app.knowledge_graph.api.endpoints import router as knowledge_router
 from app.literature.api.endpoints import router as literature_router
@@ -30,3 +31,4 @@ api_v1_router.include_router(knowledge_router)
 api_v1_router.include_router(research_gaps_router)
 api_v1_router.include_router(hypothesis_router)
 api_v1_router.include_router(scientific_reasoning_router)
+api_v1_router.include_router(experiment_design_router)

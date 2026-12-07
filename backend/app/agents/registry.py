@@ -235,6 +235,7 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         from app.document_intelligence.agents.document_intelligence_agent import (
             register_document_intelligence_agent,
         )
+        from app.experiment_design.agent import register_experiment_design_agent
         from app.hypothesis_generation.agent import register_hypothesis_agent
         from app.knowledge_graph.agents.knowledge_graph_agent import (
             register_knowledge_graph_agent,
@@ -249,6 +250,7 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         register_research_gap_agent(registry)
         register_hypothesis_agent(registry)
         register_scientific_reasoning_agent(registry)
+        register_experiment_design_agent(registry)
 
     return registry
 

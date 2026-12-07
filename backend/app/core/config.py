@@ -92,6 +92,13 @@ class Settings(BaseSettings):
     reasoning_computation_timeout: float = 10.0
     reasoning_max_dataset_size: int = 5000
 
+    # Module 09: Experiment Design Engine
+    experiment_max_factors: int = 6
+    experiment_max_combinations: int = 64
+    experiment_max_candidates: int = 5
+    experiment_max_replicates: int = 500
+    experiment_default_random_seed: int = 42
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

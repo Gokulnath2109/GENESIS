@@ -230,3 +230,18 @@ All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`
 - `POST /api/v1/scientific-reasoning/dimensional-analysis`: Checks SI dimensional consistency of an equation or expression given `variableUnits` (`200 OK`).
 - `POST /api/v1/scientific-reasoning/sensitivity`: Computes local partial derivatives, normalized elasticities, and one-at-a-time perturbations around `nominalValues` (`200 OK`).
 - `POST /api/v1/scientific-reasoning/statistics`: Runs deterministic statistical tests (`descriptive`, `pearson`, `spearman`, `linear_regression`, `ttest_ind`, `ttest_paired`) with assumption disclosures (`200 OK`).
+
+
+---
+
+## Module 09 — Experiment Design Engine (`/api/v1/experiments`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and return camelCase JSON payloads.
+
+- `POST /api/v1/experiments/design`: Generates candidate experiment designs from a Module 07 hypothesis (`hypothesisId`), optional Module 08 analyses (`mathematicalAnalysisIds`), and/or explicit variables/factors, persists them with `executionStatus = "PROPOSED_NOT_EXECUTED"`, and returns `DesignExperimentResponse` (`201 Created`).
+- `GET /api/v1/experiments`: Lists persisted experiment designs with optional `hypothesisId`, `researchId`, `category`, `feasibilityStatus`, `status`, `safetyStatus`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/experiments/{design_id}`: Retrieves a complete `ExperimentDesignRecord` (`200 OK`, `404` if not found).
+- `POST /api/v1/experiments/compare`: Compares two or more `designIds` using explainable criteria (`200 OK`).
+- `POST /api/v1/experiments/{design_id}/refine`: Creates a new incremented version (`version + 1`) preserving `versionHistory` and safety/review status (`200 OK`).
+- `PATCH /api/v1/experiments/{design_id}/review`: Records authorized safety/ethical/regulatory review decisions (`reviewerCredentials` required for `APPROVED_BY_AUTHORIZED_REVIEWER`) (`200 OK`, `403`/`422` on missing credentials or invalid state transition).
+- `GET /api/v1/hypotheses/{hypothesis_id}/experiments`: Lists experiment designs linked to a hypothesis (`200 OK`).

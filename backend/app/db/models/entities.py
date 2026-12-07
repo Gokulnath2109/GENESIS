@@ -389,3 +389,39 @@ class ScientificAnalysisModel(Base, TimestampMixin):
     missing_parameters: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     warnings: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     limitations: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+
+
+class ExperimentDesignModel(Base, TimestampMixin):
+    __tablename__ = "experiment_designs"
+    __table_args__ = (
+        Index("ix_exp_designs_hyp_cat", "hypothesis_id", "category"),
+        Index("ix_exp_designs_status_safety", "status", "safety_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    research_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("research_projects.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    hypothesis_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("hypotheses.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    feasibility_status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    safety_status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    execution_status: Mapped[str] = mapped_column(
+        String(48), default="PROPOSED_NOT_EXECUTED", nullable=False
+    )
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
