@@ -241,12 +241,14 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         )
         from app.literature.agents.literature_agent import register_literature_agent
         from app.research_gaps.agent import register_research_gap_agent
+        from app.scientific_reasoning.agent import register_scientific_reasoning_agent
 
         register_literature_agent(registry)
         register_document_intelligence_agent(registry)
         register_knowledge_graph_agent(registry)
         register_research_gap_agent(registry)
         register_hypothesis_agent(registry)
+        register_scientific_reasoning_agent(registry)
 
     return registry
 

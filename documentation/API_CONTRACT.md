@@ -215,3 +215,18 @@ Error responses: `401 Unauthorized`, `404 Not Found` (`GAP_NOT_FOUND`), `409 Con
 | `/hypotheses/{hypothesis_id}/refine` | `POST` | Bearer | `RefineHypothesisRequest` | `HypothesisRecord` |
 
 Error responses: `401 Unauthorized`, `404 Not Found` (`HYPOTHESIS_NOT_FOUND`), `409 Conflict` (`INVALID_REVIEW_TRANSITION`), `422 Unprocessable Entity`.
+
+
+---
+
+## Module 08 — Scientific Reasoning & Mathematical Analysis Engine (`/api/v1/scientific-reasoning`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and return camelCase JSON payloads.
+
+- `POST /api/v1/scientific-reasoning/analyze`: Runs full scientific reasoning (symbolic, numerical, dimensional, uncertainty, sensitivity, constraint checks) on a hypothesis (`hypothesisId`) and/or explicit equations & variables, persists the `ScientificAnalysisRecord`, and returns `AnalysisSummaryResponse` (`201 Created`).
+- `GET /api/v1/scientific-reasoning/analyses`: Lists persisted analyses with optional `hypothesisId`, `researchId`, `status`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/scientific-reasoning/analyses/{analysis_id}`: Retrieves a persisted `ScientificAnalysisRecord` by ID (`200 OK`, `404` if not found).
+- `POST /api/v1/scientific-reasoning/equations/evaluate`: Evaluates or symbolically transforms an expression (`simplify`, `expand`, `factor`, `differentiate`, `integrate`, `solve`, `evaluate`, `root`) using AST-whitelisted SymPy/numerical engines (`200 OK`).
+- `POST /api/v1/scientific-reasoning/dimensional-analysis`: Checks SI dimensional consistency of an equation or expression given `variableUnits` (`200 OK`).
+- `POST /api/v1/scientific-reasoning/sensitivity`: Computes local partial derivatives, normalized elasticities, and one-at-a-time perturbations around `nominalValues` (`200 OK`).
+- `POST /api/v1/scientific-reasoning/statistics`: Runs deterministic statistical tests (`descriptive`, `pearson`, `spearman`, `linear_regression`, `ttest_ind`, `ttest_paired`) with assumption disclosures (`200 OK`).

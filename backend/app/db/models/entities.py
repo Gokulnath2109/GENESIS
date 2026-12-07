@@ -347,3 +347,45 @@ class HypothesisModel(Base, TimestampMixin):
     review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     version_history: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
     warnings: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+
+
+class ScientificAnalysisModel(Base, TimestampMixin):
+    __tablename__ = "scientific_analyses"
+    __table_args__ = (
+        Index("ix_sci_analyses_hyp_status", "hypothesis_id", "status"),
+        Index("ix_sci_analyses_research_status", "research_id", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    hypothesis_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("hypotheses.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    research_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("research_projects.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    analysis_types: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    variables: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    equations: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    assumptions: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    symbolic_results: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    numerical_results: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    dimensional_checks: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    statistical_results: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    uncertainty_results: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    sensitivity_results: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    constraint_checks: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    derivation_steps: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    missing_parameters: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    warnings: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    limitations: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)

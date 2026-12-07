@@ -84,6 +84,14 @@ class Settings(BaseSettings):
     hypothesis_max_concurrent_generators: int = 4
     hypothesis_similarity_threshold: float = 0.85
 
+    # Module 08: Scientific Reasoning & Mathematical Analysis Engine
+    reasoning_max_expression_length: int = 500
+    reasoning_max_symbols: int = 20
+    reasoning_max_iterations: int = 200
+    reasoning_default_tolerance: float = 1e-8
+    reasoning_computation_timeout: float = 10.0
+    reasoning_max_dataset_size: int = 5000
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:
