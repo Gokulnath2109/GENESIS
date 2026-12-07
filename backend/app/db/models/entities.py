@@ -243,3 +243,107 @@ class ResearchDocumentModel(Base, TimestampMixin):
     processing_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     status: Mapped[str] = mapped_column(String(40), default="uploaded", nullable=False, index=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class ResearchGapModel(Base, TimestampMixin):
+    __tablename__ = "research_gaps"
+    __table_args__ = (
+        Index("ix_gaps_research_category", "research_id", "category"),
+        Index("ix_gaps_domain_status", "domain", "validation_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    research_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("research_projects.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    domain: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
+    scientific_concepts: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    entity_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    paper_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    document_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    supporting_evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    contradictory_evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    detection_method: Mapped[str] = mapped_column(String(100), nullable=False)
+    detection_rationale: Mapped[str] = mapped_column(Text, nullable=False)
+    is_explicit: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    confidence_score: Mapped[float] = mapped_column(Float, nullable=False, index=True)
+    confidence_level: Mapped[str] = mapped_column(String(20), nullable=False)
+    importance_score: Mapped[float] = mapped_column(Float, nullable=False, index=True)
+    novelty_estimate: Mapped[float] = mapped_column(Float, nullable=False)
+    evidence_coverage_estimate: Mapped[float] = mapped_column(Float, nullable=False)
+    score_breakdown: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    validation_status: Mapped[str] = mapped_column(String(40), default="PROPOSED", nullable=False, index=True)
+    validation_explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    opportunities: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    warnings: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+
+
+class HypothesisModel(Base, TimestampMixin):
+    __tablename__ = "hypotheses"
+    __table_args__ = (
+        Index("ix_hypotheses_research_cat", "research_id", "category"),
+        Index("ix_hypotheses_domain_status", "domain", "review_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    research_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("research_projects.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    statement: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    domain: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    research_question: Mapped[str] = mapped_column(Text, nullable=False)
+    source_gap_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    problem_description: Mapped[str] = mapped_column(Text, nullable=False)
+    scientific_concepts: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    entity_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    paper_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    document_ids: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    proposed_relationship: Mapped[str] = mapped_column(Text, nullable=False)
+    proposed_mechanism: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mechanism_is_speculative: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    variables: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    system_scope: Mapped[str] = mapped_column(Text, nullable=False)
+    boundary_conditions: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    null_alternative: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    expected_observations: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    expected_direction: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    applicable_conditions: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    falsification_criteria: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    supporting_evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    contradictory_evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    mechanistic_rationale: Mapped[str] = mapped_column(Text, nullable=False)
+    assumptions: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    alternative_explanations: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    limitations: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    uncertainties: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    score_breakdown: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    overall_score: Mapped[float] = mapped_column(Float, nullable=False, index=True)
+    evaluation_explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    quality_passed: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    quality_issues: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    review_status: Mapped[str] = mapped_column(String(40), default="GENERATED", nullable=False, index=True)
+    reviewed_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    version_history: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    warnings: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)

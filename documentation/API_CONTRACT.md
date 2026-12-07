@@ -184,3 +184,34 @@ Note: `status` transitions asynchronously on the backend: `uploaded` -> `process
 | `/knowledge/relationships/{assertion_id}/reject` | `POST` | Bearer | Query: `notes?` | `RelationshipAssertion` |
 | `/knowledge/entities/merge` | `POST` | Bearer | `EntityMergeRequest` | `EntityMergeRecord` |
 | `/knowledge/contradictions` | `GET` | Bearer | Query: `research_id?` | `ContradictionCandidate[]` |
+
+
+---
+
+## 7. Module 06 Research Gap Discovery Endpoints (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/research-gaps/discover` | `POST` | Bearer | `DiscoverGapsRequest` | `DiscoverGapsResponse` |
+| `/research-gaps` | `GET` | Bearer | Query: `research_id?`, `category?`, `domain?`, `min_confidence?`, `min_importance?`, `validation_status?`, `page`, `page_size` | `GapListResponse` |
+| `/research-gaps/{gap_id}` | `GET` | Bearer | — | `ResearchGapCandidate` |
+| `/research-gaps/{gap_id}/validation` | `PATCH` | Bearer | `UpdateGapValidationRequest` | `ResearchGapCandidate` |
+| `/research-gaps/{gap_id}/opportunities` | `GET` | Bearer | — | `ResearchOpportunity[]` |
+
+Error responses: `401 Unauthorized`, `404 Not Found` (`GAP_NOT_FOUND`), `409 Conflict` (`INVALID_VALIDATION_TRANSITION`), `422 Unprocessable Entity`.
+
+
+---
+
+## 8. Module 07 Hypothesis Generation Endpoints (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/hypotheses/generate` | `POST` | Bearer | `GenerateHypothesesRequest` | `GenerateHypothesesResponse` |
+| `/hypotheses` | `GET` | Bearer | Query: `research_id?`, `domain?`, `category?`, `gap_id?`, `min_score?`, `review_status?`, `page`, `page_size` | `HypothesisListResponse` |
+| `/hypotheses/{hypothesis_id}` | `GET` | Bearer | — | `HypothesisRecord` |
+| `/research-gaps/{gap_id}/hypotheses` | `GET` | Bearer | — | `HypothesisRecord[]` |
+| `/hypotheses/{hypothesis_id}/review` | `PATCH` | Bearer | `ReviewHypothesisRequest` | `HypothesisRecord` |
+| `/hypotheses/{hypothesis_id}/refine` | `POST` | Bearer | `RefineHypothesisRequest` | `HypothesisRecord` |
+
+Error responses: `401 Unauthorized`, `404 Not Found` (`HYPOTHESIS_NOT_FOUND`), `409 Conflict` (`INVALID_REVIEW_TRANSITION`), `422 Unprocessable Entity`.

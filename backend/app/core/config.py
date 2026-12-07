@@ -71,6 +71,19 @@ class Settings(BaseSettings):
     graph_ingestion_batch_size: int = 500
     graph_llm_extraction_enabled: bool = False
 
+    # Module 06: Research Gap Discovery Engine
+    gap_low_confidence_max: float = 40.0
+    gap_moderate_confidence_max: float = 70.0
+    gap_max_results: int = 50
+    gap_temporal_stale_years: int = 5
+    gap_max_concurrent_analyzers: int = 4
+
+    # Module 07: Hypothesis Generation Engine
+    hypothesis_max_candidates: int = 20
+    hypothesis_min_quality_score: float = 35.0
+    hypothesis_max_concurrent_generators: int = 4
+    hypothesis_similarity_threshold: float = 0.85
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:
