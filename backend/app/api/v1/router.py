@@ -9,6 +9,7 @@ from app.api.v1.endpoints import (
     research,
     workflows,
 )
+from app.literature.api.endpoints import router as literature_router
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(health.router)
@@ -18,3 +19,4 @@ api_v1_router.include_router(workflows.router)
 api_v1_router.include_router(agents.router)
 api_v1_router.include_router(approvals.router)
 api_v1_router.include_router(events.router)
+api_v1_router.include_router(literature_router)

@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     max_concurrent_tasks: int = 4
     max_request_body_bytes: int = 26_214_400
 
+    # Module 03: Scientific Literature Retrieval Engine
+    openalex_api_key: str | None = None
+    semantic_scholar_api_key: str | None = None
+    crossref_mailto: str | None = None
+    literature_search_timeout: float = 20.0
+    literature_max_results: int = 50
+    literature_cache_ttl: int = 3600
+    literature_mock_mode: bool = False
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

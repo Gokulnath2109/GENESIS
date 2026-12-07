@@ -231,6 +231,11 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
             )
             registry.register_definition(metadata, instance=None)
 
+    if not use_demo:
+        from app.literature.agents.literature_agent import register_literature_agent
+
+        register_literature_agent(registry)
+
     return registry
 
 

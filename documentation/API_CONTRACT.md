@@ -122,3 +122,17 @@ Note: `status` transitions asynchronously on the backend: `uploaded` -> `process
 | `/agents/{agentId}` | `GET` | Bearer | — | `AgentMetadata` |
 | `/approvals/pending` | `GET` | Bearer | — | `PendingApproval[]` |
 | `/approvals/{workflowId}/decision` | `POST` | Bearer | `{ "decision": "approve" \| "reject", "notes"?: "string" }` | `{ "workflowId", "status" }` |
+
+
+---
+
+## 4. Module 03 Scientific Literature Retrieval Endpoints (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/literature/search` | `POST` | Bearer | `LiteratureSearchRequest` | `LiteratureSearchResponse` |
+| `/literature/papers/{paper_id}` | `GET` | Bearer | — | `Paper` |
+| `/literature/providers` | `GET` | Bearer | — | `{ "provider": "string", "status": "string" }[]` |
+| `/literature/providers/health` | `GET` | Bearer | — | `ProviderHealthInfo[]` |
+| `/research/{research_id}/literature` | `GET` | Bearer | — | `Paper[]` |
+| `/research/{research_id}/literature/search` | `POST` | Bearer | `LiteratureSearchRequest` (optional) | `LiteratureSearchResponse` |
