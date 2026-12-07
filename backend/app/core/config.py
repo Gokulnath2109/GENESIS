@@ -59,6 +59,18 @@ class Settings(BaseSettings):
     ollama_model: str = "llama3.1"
     document_mock_mode: bool = False
 
+    # Module 05: Scientific Knowledge Graph Engine
+    graph_backend: Literal["memory", "neo4j"] = "memory"
+    graph_mock_mode: bool = True
+    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_username: str = "neo4j"
+    neo4j_password: str = ""
+    neo4j_database: str = "neo4j"
+    graph_max_hops: int = 2
+    graph_max_nodes: int = 200
+    graph_ingestion_batch_size: int = 500
+    graph_llm_extraction_enabled: bool = False
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

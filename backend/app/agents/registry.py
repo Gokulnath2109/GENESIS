@@ -235,10 +235,14 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         from app.document_intelligence.agents.document_intelligence_agent import (
             register_document_intelligence_agent,
         )
+        from app.knowledge_graph.agents.knowledge_graph_agent import (
+            register_knowledge_graph_agent,
+        )
         from app.literature.agents.literature_agent import register_literature_agent
 
         register_literature_agent(registry)
         register_document_intelligence_agent(registry)
+        register_knowledge_graph_agent(registry)
 
     return registry
 

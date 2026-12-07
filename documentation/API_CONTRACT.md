@@ -159,3 +159,28 @@ Note: `status` transitions asynchronously on the backend: `uploaded` -> `process
 | `/documents/{document_id}/references` | `GET` | Bearer | — | `ExtractedReference[]` |
 | `/documents/{document_id}/entities` | `GET` | Bearer | — | `ScientificEntity[]` |
 | `/documents/{document_id}/claims` | `GET` | Bearer | — | `ScientificClaim[]` |
+
+
+---
+
+## 6. Module 05 Scientific Knowledge Graph Endpoints (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/knowledge/ingest/documents/{document_id}` | `POST` | Bearer | — | `202 Accepted` (`GraphIngestionResult`) |
+| `/research/{research_id}/knowledge/ingest` | `POST` | Bearer | — | `202 Accepted` (`GraphIngestionResult[]`) |
+| `/knowledge/ingestion/{ingestion_id}` | `GET` | Bearer | — | `GraphIngestionResult` |
+| `/knowledge/entities` | `GET` | Bearer | Query: `q`, `entity_type?`, `research_id?`, `limit` | `GraphEntityNode[]` |
+| `/knowledge/entities/{entity_id}` | `GET` | Bearer | — | `{ entity, relationships, evidence }` |
+| `/knowledge/entities/{entity_id}/relationships` | `GET` | Bearer | Query: `max_hops` | `RelationshipAssertion[]` |
+| `/knowledge/entities/{entity_id}/evidence` | `GET` | Bearer | — | `EvidencePassageNode[]` |
+| `/knowledge/graph` | `GET` | Bearer | Query: `project_id?`, `max_hops`, `max_nodes` | `ReactFlowKnowledgeGraphResponse` |
+| `/research/{research_id}/knowledge/graph` | `GET` | Bearer | Query: `max_hops`, `max_nodes` | `ReactFlowKnowledgeGraphResponse` |
+| `/knowledge/graph/statistics` | `GET` | Bearer | Query: `research_id?` | `GraphStatistics` |
+| `/knowledge/graph/related` | `GET` | Bearer | Query: `entity_id`, `max_hops` | `RelationshipAssertion[]` |
+| `/knowledge/search` | `POST` | Bearer | `KnowledgeSearchRequest` | `GraphEntityNode[]` |
+| `/knowledge/relationships/review` | `GET` | Bearer | — | `RelationshipAssertion[]` |
+| `/knowledge/relationships/{assertion_id}/verify` | `POST` | Bearer | Query: `notes?` | `RelationshipAssertion` |
+| `/knowledge/relationships/{assertion_id}/reject` | `POST` | Bearer | Query: `notes?` | `RelationshipAssertion` |
+| `/knowledge/entities/merge` | `POST` | Bearer | `EntityMergeRequest` | `EntityMergeRecord` |
+| `/knowledge/contradictions` | `GET` | Bearer | Query: `research_id?` | `ContradictionCandidate[]` |

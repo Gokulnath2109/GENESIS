@@ -50,3 +50,9 @@ mypy app
 - `pypdf` (BSD-3-Clause License) — PDF metadata, encryption/corruption checks, and embedded image extraction
 - `reportlab` (BSD-3-Clause License, dev/test only) — synthetic scientific PDF test fixtures
 - Optional integrations (disabled by default): GROBID (`Apache-2.0`), Tesseract (`Apache-2.0`), Ollama (`MIT`).
+
+
+## Module 05 — Knowledge Graph Dependencies & Licenses
+
+- `neo4j` Python Driver (Apache-2.0 License) — asynchronous Cypher integration via `AsyncGraphDatabase`.
+- **Neo4j Community Edition Server** (external service, not bundled): licensed under **GPLv3**. Local development and automated tests run against the non-persistent `InMemoryGraphStore` (`GRAPH_BACKEND=memory`) without requiring a Neo4j server.

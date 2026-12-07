@@ -20,6 +20,10 @@ async def lifespan(_: FastAPI):
         await create_all_tables()
     logger.info("GENESIS Module 02 Orchestration Engine started (env=%s)", settings.app_env)
     yield
+    if settings.graph_backend == "neo4j":
+        from app.knowledge_graph.storage import get_graph_store
+
+        await get_graph_store().close()
     logger.info("GENESIS Module 02 Orchestration Engine shutting down")
 
 
