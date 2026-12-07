@@ -480,3 +480,29 @@ class SimulationJobModel(Base, TimestampMixin):
     status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
     storage_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class ScientificReviewModel(Base, TimestampMixin):
+    __tablename__ = "scientific_reviews"
+    __table_args__ = (
+        Index("ix_sci_reviews_target", "target_type", "target_id"),
+        Index("ix_sci_reviews_status_ready", "status", "readiness"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    research_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_projects.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    target_type: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    target_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    readiness: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    human_review_status: Mapped[str] = mapped_column(
+        String(48), default="NOT_REVIEWED", nullable=False, index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)

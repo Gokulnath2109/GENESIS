@@ -109,6 +109,12 @@ class Settings(BaseSettings):
     simulation_timeout_seconds: float = 15.0
     simulation_storage_dir: str = "./storage/simulations"
 
+    # Module 11: Scientific Criticism & Agent Debate Engine
+    criticism_max_reviewers: int = 9
+    criticism_max_debate_rounds: int = 3
+    criticism_max_criticisms_per_reviewer: int = 10
+    criticism_max_arguments_per_round: int = 20
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

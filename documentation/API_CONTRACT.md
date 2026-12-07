@@ -263,3 +263,21 @@ All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`
 - `POST /api/v1/simulations/compare`: Compares compatible simulation runs (`200 OK`, `422` if incompatible units or disjoint outputs).
 - `POST /api/v1/simulations/parameter-sweep`: Runs a bounded linear, logarithmic, or explicit parameter sweep (`201 Created`).
 - `GET /api/v1/simulations/{simulation_id}/reproducibility`: Returns `ReproducibilityMetadata` (`modelHash`, `solverMethod`, `parameters`, `units`, `randomSeed`, `softwareVersions`) (`200 OK`).
+
+
+---
+
+## Module 11 — Scientific Criticism & Agent Debate Engine (`/api/v1/scientific-reviews`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and enforce user ownership (`owner_id`).
+
+- `POST /api/v1/scientific-reviews`: Creates a scientific review over a hypothesis, mathematical analysis, experiment design, simulation, or integrated target set (`autoRun=true` executes immediately) (`201 Created`).
+- `POST /api/v1/scientific-reviews/{review_id}/run`: Executes independent reviewers, bounded debate rounds, consensus analysis, and final assessment (`200 OK`).
+- `GET /api/v1/scientific-reviews`: Lists reviews with optional `targetType`, `targetId`, `status`, `readiness`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/scientific-reviews/{review_id}`: Retrieves the full `ScientificReviewRecord` (`200 OK`, `404` if not found/unauthorized).
+- `GET /api/v1/scientific-reviews/{review_id}/criticisms`: Lists criticisms with optional `reviewerRole`, `severity`, `category`, and `resolutionStatus` filters (`200 OK`).
+- `POST /api/v1/scientific-reviews/{review_id}/criticisms/{criticism_id}/rebuttals`: Submits a rebuttal and evaluates resolution (`FULLY_RESOLVE`, `PARTIALLY_RESOLVE`, `NOT_RESOLVE`, `NEEDS_MORE_EVIDENCE`) (`201 Created`).
+- `GET /api/v1/scientific-reviews/{review_id}/debate`: Returns bounded debate rounds and unresolved disagreements (`200 OK`).
+- `GET /api/v1/scientific-reviews/{review_id}/assessment`: Returns `FinalAssessment` and readiness recommendation (`200 OK`, `409` if not yet run).
+- `PATCH /api/v1/scientific-reviews/{review_id}/human-review`: Records an authorized human review decision using the authenticated user's identity (`200 OK`).
+- `POST /api/v1/scientific-reviews/{review_id}/reassess`: Re-runs review at `version + 1`, preserving audit history (`200 OK`).
