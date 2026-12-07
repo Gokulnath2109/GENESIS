@@ -9,7 +9,12 @@ from app.agents.schemas import AgentCapability, AgentTaskInput
 from app.literature.agents.literature_agent import LiteratureAgent, register_literature_agent
 from app.literature.api.endpoints import get_search_service
 from app.literature.providers.base import BaseLiteratureProvider
-from app.literature.schemas import NormalizedQuery, Paper, ProviderHealthInfo
+from app.literature.schemas import (
+    LiteratureSearchRequest,
+    NormalizedQuery,
+    Paper,
+    ProviderHealthInfo,
+)
 from app.literature.search_service import LiteratureSearchService
 from app.main import create_app
 
@@ -118,10 +123,10 @@ async def test_literature_api_endpoints():
 async def test_live_openalex_smoke():
     service = LiteratureSearchService()
     res = await service.search(
-        {
-            "query": "solid state lithium electrolyte",
-            "providers": ["openalex"],
-            "max_results": 3,
-        }
+        LiteratureSearchRequest(
+            query="solid state lithium electrolyte",
+            providers=["openalex"],
+            max_results=3,
+        )
     )
     assert res.total_unique >= 1

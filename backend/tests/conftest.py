@@ -6,7 +6,7 @@ from app.db.session import create_all_tables
 from app.main import create_app
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(autouse=True)
 async def setup_test_db():
     settings = get_settings()
     assert settings.database_url.startswith("sqlite")

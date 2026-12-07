@@ -216,3 +216,30 @@ class ExecutionErrorModel(Base):
     message: Mapped[str] = mapped_column(Text, nullable=False)
     backoff_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class ResearchDocumentModel(Base, TimestampMixin):
+    __tablename__ = "research_documents"
+    __table_args__ = (
+        Index("ix_documents_project_hash", "project_id", "file_hash"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    project_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("research_projects.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    source_paper_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    uploaded_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_type: Mapped[str] = mapped_column(String(128), nullable=False)
+    file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    file_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    storage_key: Mapped[str] = mapped_column(String(255), nullable=False)
+    extraction_key: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    processing_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    status: Mapped[str] = mapped_column(String(40), default="uploaded", nullable=False, index=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)

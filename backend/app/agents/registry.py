@@ -232,9 +232,13 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
             registry.register_definition(metadata, instance=None)
 
     if not use_demo:
+        from app.document_intelligence.agents.document_intelligence_agent import (
+            register_document_intelligence_agent,
+        )
         from app.literature.agents.literature_agent import register_literature_agent
 
         register_literature_agent(registry)
+        register_document_intelligence_agent(registry)
 
     return registry
 

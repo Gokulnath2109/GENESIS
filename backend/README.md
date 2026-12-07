@@ -42,3 +42,11 @@ pytest
 ruff check app tests
 mypy app
 ```
+
+
+## Module 04 — Document Intelligence Dependencies & Licenses
+
+- `pdfplumber` (MIT License) — native PDF page/text/table/image-box extraction
+- `pypdf` (BSD-3-Clause License) — PDF metadata, encryption/corruption checks, and embedded image extraction
+- `reportlab` (BSD-3-Clause License, dev/test only) — synthetic scientific PDF test fixtures
+- Optional integrations (disabled by default): GROBID (`Apache-2.0`), Tesseract (`Apache-2.0`), Ollama (`MIT`).

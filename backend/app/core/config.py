@@ -45,6 +45,20 @@ class Settings(BaseSettings):
     literature_cache_ttl: int = 3600
     literature_mock_mode: bool = False
 
+    # Module 04: Scientific Document Intelligence Engine
+    document_storage_path: str = "./storage"
+    document_max_upload_mb: int = 50
+    document_max_pages: int = 500
+    document_processing_timeout: float = 300.0
+    document_max_concurrent_tasks: int = 2
+    document_ocr_enabled: bool = False
+    grobid_enabled: bool = False
+    grobid_base_url: str = "http://localhost:8070"
+    ollama_enabled: bool = False
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.1"
+    document_mock_mode: bool = False
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

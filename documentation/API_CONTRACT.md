@@ -136,3 +136,26 @@ Note: `status` transitions asynchronously on the backend: `uploaded` -> `process
 | `/literature/providers/health` | `GET` | Bearer | — | `ProviderHealthInfo[]` |
 | `/research/{research_id}/literature` | `GET` | Bearer | — | `Paper[]` |
 | `/research/{research_id}/literature/search` | `POST` | Bearer | `LiteratureSearchRequest` (optional) | `LiteratureSearchResponse` |
+
+
+---
+
+## 5. Module 04 Scientific Document Intelligence Endpoints (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/documents` | `GET` | Bearer | Query: `project_id?` | `ResearchDocumentResponse[]` |
+| `/documents/upload` | `POST` | Bearer | `multipart/form-data` (`file`, `project_id?`, `source_paper_id?`) | `201 Created` (`ResearchDocumentResponse`) |
+| `/documents/{document_id}` | `GET` | Bearer | — | `ResearchDocumentResponse` |
+| `/documents/{document_id}` | `DELETE` | Bearer | — | `204 No Content` |
+| `/documents/{document_id}/process` | `POST` | Bearer | — | `202 Accepted` (`ProcessDocumentResponse`) |
+| `/documents/{document_id}/status` | `GET` | Bearer | — | `ProcessDocumentResponse` |
+| `/documents/{document_id}/extraction` | `GET` | Bearer | — | `DocumentExtractionResult` (Module 05 input contract) |
+| `/documents/{document_id}/pages` | `GET` | Bearer | — | `DocumentPage[]` |
+| `/documents/{document_id}/sections` | `GET` | Bearer | — | `DocumentSection[]` |
+| `/documents/{document_id}/tables` | `GET` | Bearer | — | `ExtractedTable[]` |
+| `/documents/{document_id}/figures` | `GET` | Bearer | — | `ExtractedFigure[]` |
+| `/documents/{document_id}/equations` | `GET` | Bearer | — | `ExtractedEquation[]` |
+| `/documents/{document_id}/references` | `GET` | Bearer | — | `ExtractedReference[]` |
+| `/documents/{document_id}/entities` | `GET` | Bearer | — | `ScientificEntity[]` |
+| `/documents/{document_id}/claims` | `GET` | Bearer | — | `ScientificClaim[]` |
