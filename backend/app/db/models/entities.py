@@ -425,3 +425,58 @@ class ExperimentDesignModel(Base, TimestampMixin):
         String(48), default="PROPOSED_NOT_EXECUTED", nullable=False
     )
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class SimulationModelRecord(Base, TimestampMixin):
+    __tablename__ = "simulation_models"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    name: Mapped[str] = mapped_column(String(300), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    domain: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
+    hypothesis_id: Mapped[str | None] = mapped_column(
+        String(64), ForeignKey("hypotheses.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    experiment_design_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("experiment_designs.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class SimulationJobModel(Base, TimestampMixin):
+    __tablename__ = "simulation_jobs"
+    __table_args__ = (
+        Index("ix_sim_jobs_hyp_status", "hypothesis_id", "status"),
+        Index("ix_sim_jobs_exp_status", "experiment_design_id", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    model_id: Mapped[str | None] = mapped_column(
+        String(64), ForeignKey("simulation_models.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    hypothesis_id: Mapped[str | None] = mapped_column(
+        String(64), ForeignKey("hypotheses.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    experiment_design_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("experiment_designs.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    research_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_projects.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    model_name: Mapped[str] = mapped_column(String(300), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    storage_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)

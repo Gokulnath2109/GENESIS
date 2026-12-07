@@ -245,3 +245,21 @@ All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`
 - `POST /api/v1/experiments/{design_id}/refine`: Creates a new incremented version (`version + 1`) preserving `versionHistory` and safety/review status (`200 OK`).
 - `PATCH /api/v1/experiments/{design_id}/review`: Records authorized safety/ethical/regulatory review decisions (`reviewerCredentials` required for `APPROVED_BY_AUTHORIZED_REVIEWER`) (`200 OK`, `403`/`422` on missing credentials or invalid state transition).
 - `GET /api/v1/hypotheses/{hypothesis_id}/experiments`: Lists experiment designs linked to a hypothesis (`200 OK`).
+
+
+---
+
+## Module 10 — Scientific Simulation Engine (`/api/v1/simulations`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and enforce user ownership (`owner_id`).
+
+- `POST /api/v1/simulations/models`: Registers a validated `SimulationModelSpec` (`201 Created`).
+- `POST /api/v1/simulations`: Executes an algebraic, ODE (`euler`/`rk4`), discrete-time, Monte Carlo stochastic, or sweep simulation from `modelSpec`, `modelId`, Module 08 `mathematicalAnalysisId`, or Module 09 `experimentDesignId` (`201 Created`).
+- `GET /api/v1/simulations`: Lists user-owned simulation jobs with optional `modelId`, `hypothesisId`, `experimentDesignId`, `category`, `status`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/simulations/{simulation_id}`: Retrieves the full `SimulationJobRecord` (`200 OK`, `404` if not found/unauthorized).
+- `GET /api/v1/simulations/{simulation_id}/results`: Retrieves paginated time-series coordinates and series (`runIndex`, `offset`, `limit`) (`200 OK`).
+- `GET /api/v1/simulations/{simulation_id}/status`: Retrieves execution status and run progress counts (`200 OK`).
+- `POST /api/v1/simulations/{simulation_id}/cancel`: Cancels an active non-terminal simulation job (`200 OK`, `409` if already terminal).
+- `POST /api/v1/simulations/compare`: Compares compatible simulation runs (`200 OK`, `422` if incompatible units or disjoint outputs).
+- `POST /api/v1/simulations/parameter-sweep`: Runs a bounded linear, logarithmic, or explicit parameter sweep (`201 Created`).
+- `GET /api/v1/simulations/{simulation_id}/reproducibility`: Returns `ReproducibilityMetadata` (`modelHash`, `solverMethod`, `parameters`, `units`, `randomSeed`, `softwareVersions`) (`200 OK`).

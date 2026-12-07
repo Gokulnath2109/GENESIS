@@ -16,6 +16,7 @@ from app.knowledge_graph.api.endpoints import router as knowledge_router
 from app.literature.api.endpoints import router as literature_router
 from app.research_gaps.api.routes import router as research_gaps_router
 from app.scientific_reasoning.api.routes import router as scientific_reasoning_router
+from app.scientific_simulation.api.routes import router as scientific_simulation_router
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(health.router)
@@ -32,3 +33,4 @@ api_v1_router.include_router(research_gaps_router)
 api_v1_router.include_router(hypothesis_router)
 api_v1_router.include_router(scientific_reasoning_router)
 api_v1_router.include_router(experiment_design_router)
+api_v1_router.include_router(scientific_simulation_router)

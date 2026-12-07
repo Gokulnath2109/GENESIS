@@ -99,6 +99,16 @@ class Settings(BaseSettings):
     experiment_max_replicates: int = 500
     experiment_default_random_seed: int = 42
 
+    # Module 10: Scientific Simulation Engine
+    simulation_max_state_variables: int = 20
+    simulation_max_equations: int = 20
+    simulation_max_steps: int = 10000
+    simulation_max_sweep_combinations: int = 100
+    simulation_max_monte_carlo_samples: int = 2000
+    simulation_max_output_points: int = 2000
+    simulation_timeout_seconds: float = 15.0
+    simulation_storage_dir: str = "./storage/simulations"
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:
