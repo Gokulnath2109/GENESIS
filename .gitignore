@@ -8,3 +8,58 @@ coverage/
 !.env.example
 *.log
 .DS_Store
+
+# Backend Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.mypy_cache/
+backend/.env
+backend/*.db
+backend/*.sqlite3
+
+
+# ==============================
+# NODE.JS / NEXT.JS
+# ==============================
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# ==============================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# LOCAL DATABASES
+# ==============================
+*.db
+*.sqlite3
+
+# ==============================
+# LOGS AND SYSTEM FILES
+# ==============================
+*.log
+.DS_Store
+Thumbs.db

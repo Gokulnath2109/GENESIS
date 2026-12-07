@@ -104,3 +104,21 @@ Note: `status` transitions asynchronously on the backend: `uploaded` -> `process
 | `/notifications/{id}/read` | `POST` | Bearer | — | `200 OK` |
 | `/notifications/preferences` | `GET` | Bearer | — | `NotificationPreferences` |
 | `/notifications/preferences` | `PUT` | Bearer | `NotificationPreferences` | `NotificationPreferences` |
+
+
+---
+
+## 3. Module 02 Orchestration Engine Extensions (`/api/v1`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/projects/{id}/workflow/start` | `POST` | Bearer | `{ "idempotencyKey"?: "string", "parameters"?: object }` | `202 Accepted` (`WorkflowStartResponse`) |
+| `/workflows/{workflowId}` | `GET` | Bearer | — | `WorkflowDetailResponse` |
+| `/workflows/{workflowId}/tasks` | `GET` | Bearer | — | `WorkflowTaskResponse[]` |
+| `/workflows/{workflowId}/cancel` | `POST` | Bearer | — | `WorkflowDetailResponse` |
+| `/workflows/{workflowId}/resume` | `POST` | Bearer | `{ "decision": "approve" \| "reject", "notes"?: "string" }` | `WorkflowDetailResponse` |
+| `/workflows/{workflowId}/events` | `GET` (SSE) | Bearer / Optional | — | `text/event-stream` (`WorkflowEvent` JSON frames) |
+| `/agents` | `GET` | Bearer | — | `AgentMetadata[]` |
+| `/agents/{agentId}` | `GET` | Bearer | — | `AgentMetadata` |
+| `/approvals/pending` | `GET` | Bearer | — | `PendingApproval[]` |
+| `/approvals/{workflowId}/decision` | `POST` | Bearer | `{ "decision": "approve" \| "reject", "notes"?: "string" }` | `{ "workflowId", "status" }` |

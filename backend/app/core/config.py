@@ -1,0 +1,53 @@
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Centralized validated configuration for GENESIS Module 02."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "GENESIS"
+    app_env: Literal["development", "staging", "production", "test"] = "development"
+    debug: bool = False
+
+    database_url: str = Field(..., min_length=10)
+    langgraph_checkpoint_mode: Literal["postgres", "memory"] = "memory"
+    langgraph_postgres_uri: str | None = None
+    redis_url: str = "redis://localhost:6379/0"
+
+    mock_agent_mode: bool = True
+    api_v1_prefix: str = "/api/v1"
+    cors_origins: str = "http://localhost:3000"
+
+    jwt_secret_key: str = Field(..., min_length=16)
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 1440
+
+    default_task_timeout_seconds: float = 30.0
+    default_max_retries: int = 2
+    max_concurrent_tasks: int = 4
+    max_request_body_bytes: int = 26_214_400
+
+    @field_validator("api_v1_prefix")
+    @classmethod
+    def normalize_prefix(cls, value: str) -> str:
+        if not value.startswith("/"):
+            return f"/{value}"
+        return value.rstrip("/")
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]
