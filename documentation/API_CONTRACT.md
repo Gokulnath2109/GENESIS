@@ -1,0 +1,106 @@
+# PROJECT GENESIS — Module 01 Backend API Integration Contract
+
+> [!IMPORTANT]
+> This document defines the **proposed REST and Server-Sent Events (SSE) API contract** expected by Module 01 (`frontend/`). No backend endpoints are assumed to exist until the FastAPI backend is implemented. In development, `NEXT_PUBLIC_ENABLE_MOCK_MODE=true` routes all service calls through `src/services/mock/mock-adapter.ts`.
+
+Base URL: `${NEXT_PUBLIC_API_BASE_URL}` (default: `http://localhost:8000/api/v1`)
+
+---
+
+## 1. Authentication & Error Envelope
+
+- **Authentication**: Bearer JWT in `Authorization: Bearer <accessToken>` header (or HttpOnly session cookie when configured with `withCredentials`).
+- **Standard Error Response** (`4xx` / `5xx`):
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "detail": "Human-readable error description"
+}
+```
+
+---
+
+## 2. Endpoints
+
+### 2.1 Authentication (`/auth`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema (`200`/`201`) |
+|---|---|---|---|---|
+| `/auth/login` | `POST` | Public | `{ "email": "string", "password": "string" }` | `AuthSession` (`{ accessToken, refreshToken?, expiresAt, user }`) |
+| `/auth/register` | `POST` | Public | `{ "fullName": "string", "email": "string", "institution"?: "string", "password": "string" }` | `AuthSession` |
+| `/auth/forgot-password` | `POST` | Public | `{ "email": "string" }` | `{ "message": "string" }` |
+| `/auth/reset-password` | `POST` | Public | `{ "token": "string", "newPassword": "string" }` | `{ "message": "string" }` |
+| `/auth/logout` | `POST` | Bearer | — | `204 No Content` |
+
+Error responses: `400 Bad Request`, `401 Unauthorized`, `409 Conflict` (duplicate email), `422 Unprocessable Entity`.
+
+---
+
+### 2.2 User Profile & Health (`/users`, `/health`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/users/me` | `GET` | Bearer | — | `User` |
+| `/users/me` | `PATCH` | Bearer | `{ "fullName"?: "string", "institution"?: "string" }` | `User` |
+| `/health` | `GET` | Public | — | `{ "status": "ok" }` |
+
+---
+
+### 2.3 Dashboard & Research Projects (`/dashboard`, `/projects`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/dashboard/overview` | `GET` | Bearer | — | `DashboardOverviewResponse` |
+| `/projects` | `GET` | Bearer | — | `ResearchProject[]` |
+| `/projects` | `POST` | Bearer | `CreateResearchProjectRequest` | `ResearchProject` (`201 Created`) |
+| `/projects/{id}` | `GET` | Bearer | — | `ResearchProject` |
+| `/projects/{id}` | `PATCH` | Bearer | `UpdateResearchProjectRequest` | `ResearchProject` |
+| `/projects/{id}` | `DELETE` | Bearer | — | `204 No Content` |
+| `/projects/{id}/workflow/start` | `POST` | Bearer | — | `ResearchProject` |
+
+Error responses: `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `422 Unprocessable Entity`.
+
+---
+
+### 2.4 Multi-Agent Monitoring (`/projects/{id}/agents`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/projects/{id}/agents/workflow` | `GET` | Bearer | — | `AgentWorkflowResponse` (`{ projectId, projectTitle, workflowStatus, nodes, edges, lastUpdatedAt }`) |
+| `/projects/{id}/agents/{agentId}/review` | `POST` | Bearer | `{ "decision": "approve" \| "reject" }` | `200 OK` |
+| `/projects/{id}/agents/stream` | `GET` (SSE) | Bearer / Cookie | — | `text/event-stream` emitting `data: <AgentWorkflowResponse JSON>\n\n` |
+
+---
+
+### 2.5 Research Documents (`/documents`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/documents` | `GET` | Bearer | Query: `project_id?` | `ResearchDocument[]` |
+| `/documents/upload` | `POST` | Bearer | `multipart/form-data` (`file`, `project_id?`) | `ResearchDocument` (`status: "uploaded"`) |
+| `/documents/{id}` | `DELETE` | Bearer | — | `204 No Content` |
+
+Note: `status` transitions asynchronously on the backend: `uploaded` -> `processing` -> `processed` | `failed`.
+
+---
+
+### 2.6 Future Module Endpoints (Integration-Ready)
+
+| Module | Endpoint | Method | Auth | Response Schema |
+|---|---|---|---|---|
+| Module 02 (Knowledge) | `/knowledge/graph` | `GET` | Bearer | `KnowledgeGraphResponse` |
+| Module 03 (Hypotheses) | `/hypotheses` | `GET` | Bearer | `HypothesisRecord[]` |
+| Module 04 (Experiments) | `/experiments` | `GET` | Bearer | `ExperimentRecord[]` |
+| Reports | `/reports` | `GET` | Bearer | `ResearchReport[]` |
+| Reports Export | `/reports/{id}/export` | `GET` | Bearer | Binary stream (`application/pdf` or `.docx`) for `format=pdf\|docx` |
+
+---
+
+### 2.7 Notifications (`/notifications`)
+
+| Endpoint | Method | Auth | Request Schema | Response Schema |
+|---|---|---|---|---|
+| `/notifications` | `GET` | Bearer | — | `NotificationItem[]` |
+| `/notifications/{id}/read` | `POST` | Bearer | — | `200 OK` |
+| `/notifications/preferences` | `GET` | Bearer | — | `NotificationPreferences` |
+| `/notifications/preferences` | `PUT` | Bearer | `NotificationPreferences` | `NotificationPreferences` |
