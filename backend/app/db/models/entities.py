@@ -506,3 +506,30 @@ class ScientificReviewModel(Base, TimestampMixin):
     )
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class ScientificValidationModel(Base, TimestampMixin):
+    __tablename__ = "scientific_validations"
+    __table_args__ = (
+        Index("ix_sci_val_target", "target_type", "target_id"),
+        Index("ix_sci_val_status_rec", "status", "recommendation"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    research_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_projects.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    target_type: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    target_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    recommendation: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    human_review_status: Mapped[str] = mapped_column(
+        String(48), default="NOT_REVIEWED", nullable=False, index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    previous_validation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    superseded_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)

@@ -115,6 +115,11 @@ class Settings(BaseSettings):
     criticism_max_criticisms_per_reviewer: int = 10
     criticism_max_arguments_per_round: int = 20
 
+    # Module 12: Scientific Validation Engine
+    validation_max_criteria: int = 50
+    validation_numerical_tolerance: float = 1e-6
+    validation_timeout_seconds: float = 20.0
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

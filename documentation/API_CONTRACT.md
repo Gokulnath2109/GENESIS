@@ -281,3 +281,21 @@ All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`
 - `GET /api/v1/scientific-reviews/{review_id}/assessment`: Returns `FinalAssessment` and readiness recommendation (`200 OK`, `409` if not yet run).
 - `PATCH /api/v1/scientific-reviews/{review_id}/human-review`: Records an authorized human review decision using the authenticated user's identity (`200 OK`).
 - `POST /api/v1/scientific-reviews/{review_id}/reassess`: Re-runs review at `version + 1`, preserving audit history (`200 OK`).
+
+
+---
+
+## Module 12 — Scientific Validation Engine (`/api/v1/validations`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and enforce user ownership (`owner_id`).
+
+- `POST /api/v1/validations`: Creates a scoped validation run across any combination of claims, hypotheses, mathematical analyses, statistical data, experiment designs, simulations, and Module 11 reviews (`autoRun=true` executes immediately) (`201 Created`).
+- `POST /api/v1/validations/{validation_id}/run`: Executes the requested validation levels (`STRUCTURAL`, `PROVENANCE`, `EVIDENCE`, `MATHEMATICAL`, `STATISTICAL`, `EXPERIMENTAL`, `SIMULATION`, `REPRODUCIBILITY`) (`200 OK`).
+- `GET /api/v1/validations`: Lists validation runs with optional `targetType`, `targetId`, `recommendation`, `status`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/validations/{validation_id}`: Retrieves the full `ValidationRunRecord` (`200 OK`, `404` if not found/unauthorized).
+- `GET /api/v1/validations/{validation_id}/results`: Lists individual `CriterionResult`s with optional `level`, `criterionId`, `status`, and `severity` filters (`200 OK`).
+- `GET /api/v1/validations/{validation_id}/status`: Retrieves run status, evaluated criterion count, and overall recommendation (`200 OK`).
+- `PATCH /api/v1/validations/{validation_id}/review`: Records an authorized human validation decision using the authenticated user's identity (`200 OK`).
+- `POST /api/v1/validations/compare`: Compares two or more validation runs (`200 OK`).
+- `POST /api/v1/validations/{validation_id}/revalidate`: Creates an incremented revalidation run (`version + 1`) and marks the prior run `SUPERSEDED` (`201 Created`).
+- `GET /api/v1/validation-targets/{target_type}/{target_id}/history`: Lists validation history for a specific target (`200 OK`).
