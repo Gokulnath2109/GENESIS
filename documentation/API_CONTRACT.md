@@ -299,3 +299,21 @@ All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`
 - `POST /api/v1/validations/compare`: Compares two or more validation runs (`200 OK`).
 - `POST /api/v1/validations/{validation_id}/revalidate`: Creates an incremented revalidation run (`version + 1`) and marks the prior run `SUPERSEDED` (`201 Created`).
 - `GET /api/v1/validation-targets/{target_type}/{target_id}/history`: Lists validation history for a specific target (`200 OK`).
+
+
+---
+
+## Module 13 — Scientific Reporting Engine (`/api/v1/reports`)
+
+All endpoints require Bearer JWT authentication (`Authorization: Bearer <token>`) and enforce user ownership (`owner_id`).
+
+- `POST /api/v1/reports/generate`: Collects authorized records from Modules 06–12, formats citations, generates tables and PNG/SVG figures, validates consistency, and persists a `ScientificReportRecord` (`201 Created`).
+- `GET /api/v1/reports`: Lists reports with optional `category`, `status`, `domain`, `page`, and `pageSize` filters (`200 OK`).
+- `GET /api/v1/reports/{report_id}`: Retrieves a complete `ScientificReportRecord` (`200 OK`, `404` if not found/unauthorized).
+- `PATCH /api/v1/reports/{report_id}/sections/{section_id}`: Updates a draft section, increments `version`, records `versionHistory`, and re-validates (`200 OK`).
+- `POST /api/v1/reports/{report_id}/validate`: Runs structural, citation, and scientific-consistency validation (`200 OK`).
+- `POST /api/v1/reports/{report_id}/export`: Renders and persists an export in `markdown`, `html`, `pdf`, `docx`, or `json` (`201 Created`).
+- `GET /api/v1/reports/{report_id}/exports/{export_id}`: Downloads an authorized export file (`200 OK`).
+- `GET /api/v1/reports/{report_id}/versions`: Lists report version history (`200 OK`).
+- `GET /api/v1/reports/{report_id}/versions/compare`: Compares two report versions (`200 OK`).
+- `PATCH /api/v1/reports/{report_id}/review`: Records human export-review status using the authenticated user's identity (`200 OK`).

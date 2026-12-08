@@ -244,6 +244,7 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         from app.research_gaps.agent import register_research_gap_agent
         from app.scientific_criticism.agent import register_scientific_criticism_agent
         from app.scientific_reasoning.agent import register_scientific_reasoning_agent
+        from app.scientific_reporting.agent import register_scientific_reporting_agent
         from app.scientific_simulation.agent import register_scientific_simulation_agent
         from app.scientific_validation.agent import register_scientific_validation_agent
 
@@ -257,6 +258,7 @@ def build_default_registry(mock_agent_mode: bool | None = None) -> AgentRegistry
         register_scientific_simulation_agent(registry)
         register_scientific_criticism_agent(registry)
         register_scientific_validation_agent(registry)
+        register_scientific_reporting_agent(registry)
 
     return registry
 

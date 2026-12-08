@@ -120,6 +120,11 @@ class Settings(BaseSettings):
     validation_numerical_tolerance: float = 1e-6
     validation_timeout_seconds: float = 20.0
 
+    # Module 13: Scientific Reporting Engine
+    reporting_storage_dir: str = "./storage/reports"
+    reporting_max_export_bytes: int = 10485760
+    reporting_max_sections: int = 40
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:
